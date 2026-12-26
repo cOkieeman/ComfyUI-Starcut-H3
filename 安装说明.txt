@@ -1,0 +1,26 @@
+星轨 · H3 导演台  |  内置 Tela 0.5.20  |  Windows x64
+
+先确认这台电脑能用 ComfyUI 运行 MiniMax H3，有兼容的 NVIDIA 显卡和驱动。
+本包提供节点、Tela 运行库和一份示例工作流。模型、Python 和 ComfyUI 主程序由本机提供。
+
+安装
+1. 关闭 ComfyUI。把整个 ComfyUI-Starcut-H3 文件夹放到 ComfyUI 的 custom_nodes 目录。
+   正确位置是 ComfyUI\custom_nodes\ComfyUI-Starcut-H3\__init__.py。
+   已有旧版星轨时，先将旧文件夹移到 custom_nodes 外保留备份。请勿混合覆盖或同时加载两份。
+2. 按原来的方式启动 ComfyUI，浏览器按 Ctrl + F5 刷新。
+3. 把本文件夹 examples 中的 JSON 文件拖到 ComfyUI 空白画布。
+4. 在左侧选择本机的 H3 主模型、文本编码器、视频 VAE 和音频 VAE。
+   示例默认使用 Turbo v4 LoRA。模型已融合 Turbo 时，选中 LoRA 节点按 Ctrl + B 旁路。
+   使用不同的模型时，按该模型的建议调整 LoRA 和采样步数。
+
+首次运行
+默认单采，864 × 1280、Euler、4 步。两段各 39 帧，重叠 5 帧，成片 73 帧，24 fps。
+成片位于当前 ComfyUI 输出目录下的 MiniMax 文件夹。
+二采需要另外准备 H3 潜空间放大模型，放入 models\latent_upscale_models。
+示例无需另装 Tela、Mie-Tela、TimelineDirector 或 KJNodes。
+
+排查
+找不到星轨节点时，先检查有无多套文件夹嵌套，再查看 ComfyUI 启动日志。
+模型加载器显示红色时，重新选择本机存在的模型文件。
+当前包使用现有 ComfyUI 的 Python 环境。可选的视频轨低清代理需要 imageio-ffmpeg。
+更多操作请查看 README.md。Tela 许可全文见 TELA-LICENSE.txt，其他组件声明见 NOTICE.md。
